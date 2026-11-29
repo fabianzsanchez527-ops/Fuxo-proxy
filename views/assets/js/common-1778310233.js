@@ -561,6 +561,7 @@ const preparePage = async () => {
     prGo2.forEach((element) => {
       element.addEventListener('click', goProxMethod('stealth'));
     });
+    if (prUrl?.dataset.autoSubmit === 'true') goProxMethod(searchMode)();
   };
 
   prSet('pr-uv', 'ultraviolet');

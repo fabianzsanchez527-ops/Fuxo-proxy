@@ -1,7 +1,7 @@
 <!doctype html>
 <html>
   <head>
-    <title>{{mask}}{{InvisiProxy LTS}}</title>
+    <title>about.blank</title>
     {{ifSEO}}{{
     <meta
       name="description"
@@ -9,6 +9,21 @@
     />
     }}
     <!--HEAD-CONTENT-->
+    <script>
+      const setTransparentFavicon = () => {
+        document
+          .querySelectorAll("link[rel~='icon']")
+          .forEach((icon) => icon.remove());
+        const favicon = document.createElement('link');
+        favicon.rel = 'icon';
+        favicon.href = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';
+        document.head.appendChild(favicon);
+      };
+      setTransparentFavicon();
+      document.addEventListener('DOMContentLoaded', setTransparentFavicon, {
+        once: true,
+      });
+    </script>
     <script src="{{route}}{{/scram/scramjet.js}}" defer data-module></script>
     <script src="{{route}}{{/scram/controller.api.js}}" defer data-module></script>
     <script src="{{route}}{{/scram/scramjet-utils.js}}" defer data-module></script>
@@ -36,76 +51,11 @@
     <div class="loader loader-active">
       <div class="loader-w"></div>
     </div>
-    <div class="omnibar" id="pr-sj">
-      <a class="logo" href="{{route}}{{/browsing}}" role="img" aria-label="InvisiProxy Logo"></a>
-      <button title="Back"><i class="fas fa-arrow-left"></i></button>
-      <button title="Forward"><i class="fas fa-arrow-right"></i></button>
-      <button title="Refresh"><i class="fas fa-redo-alt"></i></button>
-      <div class="search-box">
-        <input
-          class="glowbutton"
-          id="search-input"
-          type="text"
-          placeholder="Type a URL or search..."
-          spellcheck="false"
-          autocomplete="off"
-        />
-        <ul id="autocomplete"></ul>
-      </div>
-      <!-- 
-      <button title="Bookmarks" id="bookmarks-toggle">
-        <i class="fas fa-bookmark"></i>
-      </button>
-      -->
-      <div title="Settings" class="dropdown-parent">
-        <a href="#" tabindex="0">
-          <i class="fas fa-cog pulse" aria-hidden="true"></i>
-        </a>
-        <div
-          class="dropdown-settings"
-          tabindex="0"
-          role="menu"
-          aria-label="Settings menu"
-        >
-          <div id="csel">
-            <!--SETTINGS-->
-          </div>
-        </div>
-      </div>
-      <button id="omnibar-toggle" title="Hide Bar">
-        <i class="fas fa-chevron-up"></i>
-      </button>
-    </div>
     <!-- IMPORTANT-IVINSERT-DONOTDELETE -->
     <iframe id="frame" allow="fullscreen" autofocus></iframe>
     <!-- IMPORTANT-IVINSERT-DONOTDELETE -->
     <script>
       const windowFrame = document.getElementById('frame');
-      const omnibar = document.getElementById('pr-sj');
-      const toggle = document.getElementById('omnibar-toggle');
-      const backArrow = omnibar.querySelector("[title='Back' i]");
-      const forwardArrow = omnibar.querySelector("[title='Forward' i]");
-      const reloadArrow = omnibar.querySelector("[title='Refresh' i]");
-      let hidden = false;
-
-      toggle.addEventListener('click', () => {
-        hidden = !hidden;
-        omnibar.classList.toggle('omnibar-hidden', hidden);
-        toggle.classList.toggle('omnibar-s', hidden);
-        toggle.innerHTML = `<i class="fas fa-chevron-${hidden ? 'down' : 'up'}"></i>`;
-        (hidden ? document.body : omnibar).appendChild(toggle);
-        toggle.title = hidden ? 'Show Bar' : 'Hide Bar';
-      });
-
-      backArrow.addEventListener('click', () => {
-        history.back();
-      });
-      forwardArrow.addEventListener('click', () => {
-        history.forward();
-      });
-      reloadArrow.addEventListener('click', () => {
-        windowFrame.contentWindow.location.reload();
-      });
 
       let statusObject = { isLoading: true, timesErrored: 0 };
 

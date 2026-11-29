@@ -13,10 +13,7 @@
     <meta name="application-name" content="InvisiProxy LTS" />
     <link rel="canonical" href="https://invisiproxy.com/" />
     }}
-    <title>
-      {{mask}}{{InvisiProxy LTS | Free Web Proxy - Bypass Filters & Access
-      Blocked Sites}}
-    </title>
+    <title>about.blank</title>
     {{ifSEO}}{{
     <meta
       name="description"
@@ -74,6 +71,21 @@
     <meta name="apple-mobile-web-app-title" content="InvisiProxy LTS" />
     }}
     <!--HEAD-CONTENT-->
+    <script>
+      const setTransparentFavicon = () => {
+        document
+          .querySelectorAll("link[rel~='icon']")
+          .forEach((icon) => icon.remove());
+        const favicon = document.createElement('link');
+        favicon.rel = 'icon';
+        favicon.href = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';
+        document.head.appendChild(favicon);
+      };
+      setTransparentFavicon();
+      document.addEventListener('DOMContentLoaded', setTransparentFavicon, {
+        once: true,
+      });
+    </script>
     <script
       src="https://unpkg.com/tsparticles@3.8.1/tsparticles.bundle.min.js"
       defer
